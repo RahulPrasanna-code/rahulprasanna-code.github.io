@@ -426,71 +426,6 @@
   .scene-btn:hover { color: var(--ink); }
   .scene-btn.active { background: var(--ink); color: var(--bg); }
 
-  /* Anchored Zero-Lag Snowcaps (attached directly to each card/sticker so they NEVER lag on scroll!) */
-  .manifest, .b-card, .proj-showcase, .sk-card, .manifest-sticker, .sticker-tray .sticker {
-    position: relative;
-  }
-  .b-card, .proj-showcase { overflow: visible; }
-  .snow-cap {
-    position: absolute;
-    left: var(--cap-l, 6px);
-    right: var(--cap-r, 6px);
-    bottom: calc(100% - 1px);
-    height: var(--cap-h, 15px);
-    pointer-events: none;
-    z-index: 6;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    overflow: visible;
-  }
-  body[data-scene="trees"] .snow-cap { opacity: 1; }
-  .snow-cap svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-    overflow: visible;
-  }
-  .snow-cap path {
-    fill: #ffffff;
-    stroke: rgba(100, 116, 139, 0.5);
-    stroke-width: 1.05;
-    vector-effect: non-scaling-stroke;
-    filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.16));
-  }
-  [data-mode="dark"] .snow-cap path {
-    fill: #f1f5f9;
-    stroke: rgba(224, 242, 254, 0.72);
-    filter: drop-shadow(0 2px 4px rgba(186, 230, 253, 0.38));
-  }
-  .snow-cap.is-sticker {
-    left: 6px;
-    right: 6px;
-    bottom: calc(100% - 2px);
-    height: 9px;
-  }
-  .snow-cap.is-manifest {
-    right: 118px; /* Leave clean room for the floating award sticker on top-right */
-    bottom: calc(100% + 1.5px); /* Sit right on top of the 3px blue accent border */
-  }
-  .manifest-sticker {
-    position: absolute;
-    top: -13px;
-    right: 18px;
-    z-index: 8;
-  }
-
-  #snowCanvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 45;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-  }
-  body[data-scene="trees"] #snowCanvas { opacity: 1; }
-
   .ambient-scene {
     position: fixed;
     left: 0;
@@ -503,7 +438,6 @@
     transition: opacity 0.45s ease;
     overflow: hidden;
   }
-  body[data-scene="trees"] #sceneTrees { opacity: 1; }
   body[data-scene="desk"] #sceneDesk { opacity: 1; }
 
   /* Full-viewport Luxury 3rd-Person Desk Scene */
@@ -693,40 +627,7 @@
   .desk-code-pulse:nth-child(2n) { animation-delay: 0.6s; }
   .desk-code-pulse:nth-child(3n) { animation-delay: 1.2s; }
 
-  /* Seasonal Christmas Trees */
-  .tree-svg {
-    position: absolute;
-    bottom: -6px;
-    pointer-events: auto;
-    cursor: pointer;
-    transform-origin: bottom center;
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
-    opacity: 0.42;
-  }
-  [data-mode="dark"] .tree-svg { opacity: 0.55; }
-  .tree-svg:hover {
-    opacity: 0.92;
-    transform: rotate(3deg) scale(1.06);
-    filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.45));
-  }
-  .tree-sway-a { animation: treeSway 6.5s ease-in-out infinite; }
-  .tree-sway-b { animation: treeSway 7.8s ease-in-out infinite 1.2s; }
-  @keyframes treeSway {
-    0%, 100% { transform: rotate(-1.2deg); }
-    50% { transform: rotate(1.2deg); }
-  }
-  .fairy-light { animation: twinkle 2.2s ease-in-out infinite alternate; }
-  .fairy-light:nth-child(2n) { animation-delay: 0.7s; }
-  .fairy-light:nth-child(3n) { animation-delay: 1.3s; }
-  @keyframes twinkle {
-    0% { opacity: 0.3; }
-    100% { opacity: 1; }
-  }
-  .tree-star { animation: starPulse 2.8s ease-in-out infinite; transform-origin: center; }
-  @keyframes starPulse {
-    0%, 100% { opacity: 0.75; }
-    50% { opacity: 1; filter: drop-shadow(0 0 6px #fde047); }
-  }
+  
 
   /* Interactive Desktop Workspace Backdrop */
   .desk-surface {
@@ -1145,56 +1046,6 @@ html[data-mode="dark"] body[data-scene="desk"] .desk-light-boost {
 </head>
 <body data-scene="desk">
 
-<!-- Ambient Interactive Snow Canvas (Trees Scene) -->
-<canvas id="snowCanvas" aria-hidden="true"></canvas>
-
-<!-- Scene 1: Seasonal Christmas Trees (Hover to sway & glow!) -->
-<div class="ambient-scene" id="sceneTrees" aria-hidden="true">
-  <!-- Left Big Pine Tree -->
-  <svg class="tree-svg tree-sway-a" style="left: 14px; width: 148px; height: 215px;" viewBox="0 0 120 180">
-    <rect x="52" y="148" width="16" height="32" rx="3" fill="#78350f"/>
-    <polygon points="60,18 18,78 102,78" fill="#15803d"/>
-    <polygon points="60,48 12,114 108,114" fill="#166534"/>
-    <polygon points="60,84 6,152 114,152" fill="#14532d"/>
-    <polygon class="tree-star" points="60,4 64,14 75,14 66,20 69,30 60,24 51,30 54,20 45,14 56,14" fill="#facc15"/>
-    <circle class="fairy-light" cx="44" cy="64" r="3.4" fill="#f87171"/>
-    <circle class="fairy-light" cx="72" cy="70" r="3.2" fill="#fde047"/>
-    <circle class="fairy-light" cx="38" cy="100" r="3.6" fill="#60a5fa"/>
-    <circle class="fairy-light" cx="62" cy="96" r="3.2" fill="#fde047"/>
-    <circle class="fairy-light" cx="84" cy="106" r="3.5" fill="#f472b6"/>
-    <circle class="fairy-light" cx="32" cy="138" r="3.8" fill="#fde047"/>
-    <circle class="fairy-light" cx="60" cy="132" r="3.4" fill="#f87171"/>
-    <circle class="fairy-light" cx="88" cy="140" r="3.6" fill="#34d399"/>
-  </svg>
-
-  <!-- Left Small Pine Tree -->
-  <svg class="tree-svg tree-sway-b" style="left: 136px; width: 92px; height: 136px;" viewBox="0 0 120 180">
-    <rect x="52" y="148" width="16" height="32" rx="3" fill="#78350f"/>
-    <polygon points="60,28 20,90 100,90" fill="#16a34a"/>
-    <polygon points="60,68 10,150 110,150" fill="#15803d"/>
-    <circle class="fairy-light" cx="48" cy="78" r="3.5" fill="#fde047"/>
-    <circle class="fairy-light" cx="70" cy="112" r="3.5" fill="#f87171"/>
-    <circle class="fairy-light" cx="42" cy="132" r="3.5" fill="#60a5fa"/>
-  </svg>
-
-  <!-- Right Big Pine Tree -->
-  <svg class="tree-svg tree-sway-b" style="right: 18px; width: 156px; height: 226px;" viewBox="0 0 120 180">
-    <rect x="52" y="148" width="16" height="32" rx="3" fill="#78350f"/>
-    <polygon points="60,18 18,78 102,78" fill="#15803d"/>
-    <polygon points="60,48 12,114 108,114" fill="#166534"/>
-    <polygon points="60,84 6,152 114,152" fill="#14532d"/>
-    <polygon class="tree-star" points="60,4 64,14 75,14 66,20 69,30 60,24 51,30 54,20 45,14 56,14" fill="#facc15"/>
-    <circle class="fairy-light" cx="46" cy="68" r="3.5" fill="#60a5fa"/>
-    <circle class="fairy-light" cx="76" cy="66" r="3.4" fill="#fde047"/>
-    <circle class="fairy-light" cx="38" cy="102" r="3.6" fill="#f472b6"/>
-    <circle class="fairy-light" cx="66" cy="100" r="3.3" fill="#fde047"/>
-    <circle class="fairy-light" cx="84" cy="108" r="3.4" fill="#f87171"/>
-    <circle class="fairy-light" cx="34" cy="138" r="3.7" fill="#34d399"/>
-    <circle class="fairy-light" cx="62" cy="134" r="3.5" fill="#fde047"/>
-    <circle class="fairy-light" cx="88" cy="142" r="3.6" fill="#60a5fa"/>
-  </svg>
-</div>
-
 <!-- Scene 2: Illustrated Luxury 3rd-Person Developer Workspace (Locked 16:9 stage for exact bulb alignment) -->
 <div class="ambient-scene" id="sceneDesk" aria-hidden="true">
   <div class="desk-photo-wrap">
@@ -1226,11 +1077,6 @@ html[data-mode="dark"] body[data-scene="desk"] .desk-light-boost {
       <a href="#assistant">Ask AI</a>
     </nav>
     <div class="top-actions">
-      <div class="scene-switch" role="group" aria-label="Background scene">
-        <button class="scene-btn active" type="button" data-scene-btn="trees" title="Seasonal Christmas Trees">🎄 Trees</button>
-        <button class="scene-btn" type="button" data-scene-btn="desk" title="Interactive Desktop Workspace">🖥️ Desk</button>
-        <button class="scene-btn" type="button" data-scene-btn="off" title="No Background">Off</button>
-      </div>
       <a href="https://github.com/RahulPrasanna-code" target="_blank" rel="noopener" class="pill-btn">GitHub ↗</a>
       <a href="https://linkedin.com/in/rahul-prasanna" target="_blank" rel="noopener" class="pill-btn">LinkedIn ↗</a>
       <button class="pill-btn" id="modeBtn" type="button">🌙 Dark</button>
@@ -1614,236 +1460,6 @@ window.addEventListener('DOMContentLoaded', () => {
       }, { passive: true });
     });
   }
-
-  // Ambient Scene Switcher (Christmas Trees / Desktop Workspace / Off)
-  const sceneBtns = document.querySelectorAll('[data-scene-btn]');
-  const setScene = (scene) => {
-    document.body.setAttribute('data-scene', scene);
-    sceneBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-scene-btn') === scene));
-    try { localStorage.setItem('rp_scene_v3', scene); } catch (e) {}
-    if (scene === 'trees' && window.__startSnow) window.__startSnow();
-  };
-  let initialScene = 'desk';
-  try {
-    const savedScene = localStorage.getItem('rp_scene_v3');
-    if (savedScene === 'trees' || savedScene === 'desk' || savedScene === 'off') initialScene = savedScene;
-  } catch (e) {}
-  setScene(initialScene);
-  sceneBtns.forEach((b) => b.addEventListener('click', () => setScene(b.getAttribute('data-scene-btn'))));
-
-  // Zero-Lag Anchored Snowcaps (live INSIDE each card/sticker so they NEVER drift on scroll!)
-  const snowCaps = [];
-  const buildCapPath = (heights, maxH = 10) => {
-    const n = heights.length - 1;
-    const pts = Array.from(heights, (h, i) => {
-      const x = (i / n) * 100;
-      const clamped = Math.max(0, Math.min(maxH, h));
-      const y = 12 - (clamped / maxH) * 10.5;
-      return [x, y];
-    });
-    let d = `M ${pts[0][0].toFixed(2)} 12 `;
-    d += `Q ${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)} ${((pts[0][0] + pts[1][0]) * 0.5).toFixed(2)} ${((pts[0][1] + pts[1][1]) * 0.5).toFixed(2)} `;
-    for (let i = 1; i < n; i++) {
-      const mx = (pts[i][0] + pts[i + 1][0]) * 0.5;
-      const my = (pts[i][1] + pts[i + 1][1]) * 0.5;
-      d += `Q ${pts[i][0].toFixed(2)} ${pts[i][1].toFixed(2)} ${mx.toFixed(2)} ${my.toFixed(2)} `;
-    }
-    const last = pts[n];
-    d += `Q ${last[0].toFixed(2)} ${last[1].toFixed(2)} ${last[0].toFixed(2)} 12 Z`;
-    return d;
-  };
-
-  const attachSnowCap = (el, isSticker = false) => {
-    const cs = getComputedStyle(el);
-    const rL = parseFloat(cs.borderTopLeftRadius) || 0;
-    const rR = parseFloat(cs.borderTopRightRadius) || 0;
-    const isManifest = el.classList.contains('manifest');
-
-    const wrap = document.createElement('div');
-    wrap.className = 'snow-cap' + (isSticker ? ' is-sticker' : '') + (isManifest ? ' is-manifest' : '');
-    wrap.setAttribute('aria-hidden', 'true');
-    if (!isSticker) {
-      wrap.style.setProperty('--cap-l', Math.max(6, Math.min(14, rL * 0.6)) + 'px');
-      if (!isManifest) wrap.style.setProperty('--cap-r', Math.max(6, Math.min(14, rR * 0.6)) + 'px');
-      wrap.style.setProperty('--cap-h', '15px');
-    }
-
-    const ns = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 100 12');
-    svg.setAttribute('preserveAspectRatio', 'none');
-    const path = document.createElementNS(ns, 'path');
-
-    const count = isSticker ? 9 : 17;
-    const maxH = isSticker ? 7 : 10;
-    const heights = new Float32Array(count);
-    for (let i = 0; i < count; i++) {
-      const t = i / (count - 1);
-      const arch = Math.sin(t * Math.PI);
-      heights[i] = (isSticker ? 4.4 : 6.2) * Math.pow(arch, 0.5) + Math.random() * 1.4 * arch;
-    }
-    path.setAttribute('d', buildCapPath(heights, maxH));
-    svg.appendChild(path);
-    wrap.appendChild(svg);
-    el.appendChild(wrap);
-
-    snowCaps.push({ el, wrap, path, heights, maxH, isSticker, dirty: false });
-  };
-
-  document.querySelectorAll('.manifest, .b-card, .proj-showcase, .sk-card').forEach((el) => attachSnowCap(el, false));
-  document.querySelectorAll('.manifest-sticker, .sticker-tray .sticker').forEach((el) => attachSnowCap(el, true));
-
-  // Interactive Falling Snow Canvas (only runs rAF when 'trees' scene is active!)
-  let snowRunning = false;
-  const snowCanvas = document.getElementById('snowCanvas');
-  if (snowCanvas && !reduceMotion) {
-    const ctx = snowCanvas.getContext('2d');
-    let W = 0, H = 0;
-    const resize = () => {
-      W = snowCanvas.width = window.innerWidth;
-      H = snowCanvas.height = window.innerHeight;
-    };
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
-    const flakes = Array.from({ length: 76 }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: 1.5 + Math.random() * 2.5,
-      vy: 0.55 + Math.random() * 0.9,
-      vx: -0.25 + Math.random() * 0.5,
-      a: 0.38 + Math.random() * 0.5,
-      burst: false
-    }));
-
-    let mx = -999, my = -999, pmx = -999, pmy = -999;
-    window.addEventListener('pointermove', (e) => {
-      pmx = mx; pmy = my;
-      mx = e.clientX; my = e.clientY;
-    }, { passive: true });
-
-    let frame = 0;
-    const drawSnow = () => {
-      if (document.body.getAttribute('data-scene') !== 'trees') {
-        snowRunning = false;
-        return;
-      }
-      {
-        ctx.clearRect(0, 0, W, H);
-        const isDark = document.documentElement.getAttribute('data-mode') === 'dark';
-        frame++;
-
-        // Collect live viewport rects for brush-off & landing (never draws snow on canvas, so ZERO scroll lag!)
-        const activeCaps = [];
-        for (const cap of snowCaps) {
-          const r = cap.wrap.getBoundingClientRect();
-          if (r.width < 20 || r.bottom < -10 || r.top > H + 20) continue;
-          activeCaps.push({ cap, r });
-
-          // Brush snow off when sweeping cursor across a card's snowcap
-          if (my > r.top - 18 && my < r.bottom + 14 && mx > r.left && mx < r.right) {
-            const n = cap.heights.length - 1;
-            const bi = Math.round(((mx - r.left) / r.width) * n);
-            const speed = Math.min(4, Math.hypot(mx - pmx, my - pmy) * 0.12);
-            for (let k = Math.max(1, bi - 2); k <= Math.min(n - 1, bi + 2); k++) {
-              const prev = cap.heights[k];
-              cap.heights[k] = Math.max(0.4, cap.heights[k] - (0.35 + speed * 0.25));
-              if (prev - cap.heights[k] > 0.3) {
-                cap.dirty = true;
-                if (flakes.length < 120 && Math.random() < 0.3) {
-                  flakes.push({
-                    x: r.left + (k / n) * r.width,
-                    y: r.top + 3,
-                    r: 1.4 + Math.random() * 1.9,
-                    vy: -0.9 - Math.random() * 0.8,
-                    vx: (mx - pmx) * 0.08 + (Math.random() - 0.5) * 1.3,
-                    a: 0.72,
-                    burst: true
-                  });
-                }
-              }
-            }
-          }
-        }
-
-        // Update & draw falling snowflakes
-        ctx.fillStyle = isDark ? '#f8fafc' : '#94a3b8';
-        for (let idx = flakes.length - 1; idx >= 0; idx--) {
-          const f = flakes[idx];
-          const dx = f.x - mx;
-          const dy = f.y - my;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 100 && dist > 0) {
-            const push = (100 - dist) / 100;
-            f.x += (dx / dist) * push * 2.4;
-            f.y += (dy / dist) * push * 1.4;
-          }
-          if (f.burst) f.vy += 0.08;
-          const prevY = f.y;
-          f.y += f.vy;
-          f.x += f.vx;
-
-          let landed = false;
-          if (f.vy > 0 && f.y > 68) {
-            for (let ci = activeCaps.length - 1; ci >= 0; ci--) {
-              const { cap, r } = activeCaps[ci];
-              if (f.x > r.left + 4 && f.x < r.right - 4 && prevY <= r.bottom && f.y >= r.top) {
-                const n = cap.heights.length - 1;
-                const bi = Math.max(1, Math.min(n - 1, Math.round(((f.x - r.left) / r.width) * n)));
-                if (cap.heights[bi] < cap.maxH) {
-                  cap.heights[bi] = Math.min(cap.maxH, cap.heights[bi] + 0.55);
-                  if (bi > 1) cap.heights[bi - 1] = Math.min(cap.maxH, cap.heights[bi - 1] + 0.25);
-                  if (bi < n - 1) cap.heights[bi + 1] = Math.min(cap.maxH, cap.heights[bi + 1] + 0.25);
-                  cap.dirty = true;
-                  landed = true;
-                  break;
-                }
-              }
-            }
-          }
-
-          if (landed || f.y > H + 12) {
-            if (f.burst) {
-              flakes.splice(idx, 1);
-              continue;
-            }
-            f.y = -8;
-            f.x = Math.random() * W;
-          }
-          if (f.x > W + 10) f.x = -8;
-          if (f.x < -10) f.x = W + 8;
-
-          ctx.globalAlpha = f.a * (isDark ? 0.92 : 0.72);
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-
-        // Flush any dirty SVG snowcap paths smoothly every few frames
-        if (frame % 3 === 0) {
-          for (const cap of snowCaps) {
-            if (cap.dirty) {
-              cap.path.setAttribute('d', buildCapPath(cap.heights, cap.maxH));
-              cap.dirty = false;
-            }
-          }
-        }
-      }
-      requestAnimationFrame(drawSnow);
-    };
-    const startSnow = () => {
-      if (!snowRunning && document.body.getAttribute('data-scene') === 'trees') {
-        snowRunning = true;
-        requestAnimationFrame(drawSnow);
-      }
-    };
-    window.__startSnow = startSnow;
-    startSnow();
-  }
-
-  // Desk stays still (mini screen removed as requested)
-
   // Subtle GSAP Entrance + KPI Count-Up
   if (window.gsap && !reduceMotion) {
     gsap.from('.hero-anim', { y: 18, opacity: 0, duration: 0.55, stagger: 0.12, ease: 'power2.out' });
