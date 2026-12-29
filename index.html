@@ -1042,6 +1042,117 @@ html[data-mode="dark"] body[data-scene="desk"] .desk-light-boost {
   .assistant-form .btn-solid { width: 100%; justify-content: center; }
 }
 
+/* ---------- MOBILE OPTIMIZATION (<= 640px, zero horizontal overflow) ---------- */
+html, body { overflow-x: clip; }
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .top-inner {
+    padding: 10px 14px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  body[data-scene="desk"] .brand {
+    font-size: 10.5px;
+    padding: 5px 10px;
+    gap: 6px;
+    white-space: nowrap;
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .top-actions a.pill-btn {
+    display: none; /* GitHub/LinkedIn already appear right inside Hero links + Contact */
+  }
+  .top-actions .pill-btn {
+    font-size: 11px;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+
+  .hero { padding: 28px 0 36px; }
+  .hero-grid { gap: 28px; }
+  body[data-scene="desk"] .kicker {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+  }
+  .hero h1 {
+    font-size: clamp(30px, 8.6vw, 42px);
+    line-height: 1.06;
+  }
+  html[data-mode="light"] body[data-scene="desk"] .hero .lede,
+  html[data-mode="dark"] body[data-scene="desk"] .hero .lede {
+    font-size: 14.5px;
+    padding: 12px 14px;
+    margin-top: 16px;
+  }
+  .hero-links { margin-top: 18px; gap: 8px; }
+  .btn-solid, .btn-outline {
+    font-size: 11.5px;
+    padding: 10px 13px;
+  }
+
+  .sticker-tray { gap: 8px; margin-top: 18px; }
+  .sticker { font-size: 10.5px; padding: 5px 10px; }
+
+  .manifest { padding: 18px 14px; }
+  .manifest-sticker {
+    top: -11px;
+    right: 10px;
+    font-size: 9.5px;
+    padding: 4px 9px;
+  }
+  .manifest-grid { gap: 8px; }
+  .m-cell { padding: 11px; }
+  .m-cell strong { font-size: 17px; }
+  .manifest-foot { font-size: 10.5px; flex-wrap: wrap; gap: 6px; }
+
+  section.block { padding: 40px 0; }
+  .sec-top { gap: 14px; margin-bottom: 20px; }
+  .sec-top h2 { font-size: 24px; }
+  .filters { gap: 6px; }
+  .f-pill { font-size: 10.5px; padding: 5px 10px; }
+
+  .role-bar { margin: 18px 0 12px; gap: 6px; }
+  .role-bar h3 { font-size: 16px; }
+  .b-card { padding: 16px; gap: 12px; }
+  .b-card p { font-size: 13.5px; }
+  .proj-showcase { padding: 18px 14px; gap: 20px; }
+  .proj-showcase h3 { font-size: 20px; }
+  .agent-box { padding: 12px; }
+  .agent-out { font-size: 11px; padding: 10px 12px; min-height: 84px; }
+
+  /* Mobile desk framing & extra readability wash over portrait crop */
+  .desk-stage-lock {
+    right: 0;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    min-width: 100%;
+    min-height: 100%;
+  }
+  .desk-photo { object-position: 64% 50%; }
+  html[data-mode="light"] body[data-scene="desk"] .desk-scrim {
+    background: linear-gradient(180deg, rgba(250, 248, 242, 0.72) 0%, rgba(250, 248, 242, 0.56) 52%, rgba(250, 248, 242, 0.78) 100%);
+  }
+  html[data-mode="dark"] body[data-scene="desk"] .desk-scrim {
+    background: linear-gradient(180deg, rgba(8, 12, 24, 0.76) 0%, rgba(9, 14, 29, 0.62) 52%, rgba(8, 12, 24, 0.84) 100%);
+  }
+
+  footer {
+    padding: 28px 0 40px;
+    font-size: 11px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
 </style>
 </head>
 <body data-scene="desk">
